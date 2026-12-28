@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RA Logo Reveal — Richard Akpaessien</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap">
+<style>
+:root{--bg:#FAF5EC;--mono:#1C2B47;--word:#20304E;--accent:#2F6BFF;--ink:#1C2B47;--chip:rgba(28,43,71,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1426;--mono:#F3EEE2;--word:#F3EEE2;--accent:#5B8CFF;--ink:#F3EEE2;--chip:rgba(243,238,226,.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1426;--mono:#F3EEE2;--word:#F3EEE2;--accent:#5B8CFF;--ink:#F3EEE2;--chip:rgba(243,238,226,.12);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+main{height:100%;display:grid;place-items:center}
+#stage{width:min(94vw,1300px);height:auto;max-height:80vh;display:block}
+#mono{fill:var(--mono)}#word{fill:var(--word);font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}#sweep{fill:var(--accent)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px));transition:opacity .4s}
+.bar button,.bar label{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:22px;background:var(--chip);color:var(--ink);font:600 14px/1 inherit;font-family:inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.bar button:hover,.bar label:hover{background:var(--accent);color:#fff}
+.bar :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar input{width:18px;height:18px;accent-color:var(--accent)}
+body.clean .bar{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<main>
+<svg id="stage" viewBox="250 530 1500 1000" role="img" aria-label="Richard Akpaessien logo: interlocking RA monogram above the name">
+<defs><clipPath id="wm"><rect x="360" y="1150" width="1280" height="200"/></clipPath></defs>
+<g id="logo">
+<g id="mono">
+<polygon id="pR" points="814,739 763,802 763,1055 820,1055 820,802 955,799 962,804 979,828 979,832 951,865 890,865 846,922 940,1056 1005,1056 919,927 966,925 1041,828 975,738"/>
+<polygon id="pT" points="1065,1055 1140,738 1205,738 1130,1055"/>
+<polygon id="pM" points="1205,738 1305,1055 1243,1055 1219,975 1135,975 1150,914 1200,914 1172,822"/>
+</g>
+<g clip-path="url(#wm)"><text id="word" x="401" y="1322" font-size="132" textLength="1200" lengthAdjust="spacing">Richard Akpaessien</text></g>
+<rect id="sweep" x="416" y="1368" width="1172" height="5" rx="2.5"/>
+</g>
+</svg>
+</main>
+<div class="bar" id="bar">
+<button id="replay" type="button">Replay</button>
+<label><input id="loop" type="checkbox"> Loop</label>
+<button id="theme" type="button">Light / Dark</button>
+<label><input id="snd" type="checkbox"> Sound</label><button id="wav" type="button">Download audio</button><button id="hide" type="button">Hide controls</button>
+</div>
+<script>
+var Snd=(function(){
+var W=(typeof window!=='undefined')?window:{},AC=W.AudioContext||W.webkitAudioContext,ac,cur,S={on:false,key:null,sc:{}};
+function mtof(m){return 440*Math.pow(2,(m-69)/12)}
+function api(c,dest){
+  var out=c.createGain();out.gain.value=.85;var cp=c.createDynamicsCompressor();out.connect(cp);cp.connect(dest);
+  var nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0),i,A={};
+  for(i=0;i<nd.length;i++){nd[i]=Math.random()*2-1}
+  function G(t,peak,a,hold,rel){var g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+hold+rel);g.connect(out);return g}
+  function N(t,len){var s=c.createBufferSource();s.buffer=nb;s.start(t,Math.random()*1.5,len);return s}
+  function O(type,f,t,d){var o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.start(t);o.stop(t+d);return o}
+  A.tone=function(m,t,dur,type,g,a,r){a=a||.01;r=r||.3;var o=O(type||'sine',mtof(m),t,dur+r+.1),e=G(t,g,a,Math.max(0,dur-a),r);o.connect(e)};
+  A.pad=function(ms,t,dur,g){var a=Math.min(1.2,dur*.35);ms.forEach(function(m){[-7,7].forEach(function(dt){var o=O('sawtooth',mtof(m),t,dur+2.5),f=c.createBiquadFilter(),e=G(t,g,a,Math.max(0,dur-a),1.4);f.type='lowpass';f.frequency.value=900;o.detune.value=dt;o.connect(f);f.connect(e)})})};
+  A.pluck=function(m,t,g,len){len=len||.5;var f=mtof(m),o=O('sine',f,t,len+.1),o2=O('sine',f*4,t,len+.1),e=G(t,g,.004,0,len),e2=G(t,g*.25,.003,0,len*.4);o.connect(e);o2.connect(e2)};
+  A.bell=function(m,t,g){var f=mtof(m);[[1,1],[2.76,.45],[5.4,.2]].forEach(function(p){var o=O('sine',f*p[0],t,2),e=G(t,g*p[1],.003,0,1.6);o.connect(e)})};
+  A.kick=function(t,g){var o=O('sine',150,t,.4),e=G(t,g,.002,0,.3);o.frequency.exponentialRampToValueAtTime(45,t+.12);o.connect(e)};
+  A.sub=function(m,t,dur,g){var o=O('sine',mtof(m),t,dur+.3),e=G(t,g,.02,Math.max(0,dur-.02),.25);o.connect(e)};
+  A.hat=function(t,g){var s=N(t,.08),f=c.createBiquadFilter(),e=G(t,g,.001,0,.05);f.type='highpass';f.frequency.value=7000;s.connect(f);f.connect(e)};
+  A.clap=function(t,g){var s=N(t,.25),f=c.createBiquadFilter(),e=G(t,g,.002,0,.16);f.type='bandpass';f.frequency.value=1500;f.Q.value=.8;s.connect(f);f.connect(e)};
+  A.pop=function(t,f,g){var o=O('sine',f,t,.2),e=G(t,g,.002,0,.1);o.frequency.exponentialRampToValueAtTime(f*.6,t+.08);o.connect(e)};
+  A.thud=function(t,g){var o=O('sine',90,t,.7),e=G(t,g,.004,0,.5);o.frequency.exponentialRampToValueAtTime(35,t+.4);o.connect(e)};
+  A.whoosh=function(t,d,g,up){var s=N(t,d+.2),f=c.createBiquadFilter(),e=G(t,g,d*.45,0,d*.55);f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(up?300:3200,t);f.frequency.exponentialRampToValueAtTime(up?3200:300,t+d);s.connect(f);f.connect(e)};
+  A.riser=function(t,d,g){var s=N(t,d+.2),f=c.createBiquadFilter(),e=G(t,g,d,0,.15);f.type='highpass';f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(6000,t+d);s.connect(f);f.connect(e)};
+  return A}
+function stop(){if(cur&&ac){try{cur.gain.cancelScheduledValues(ac.currentTime);cur.gain.setTargetAtTime(0,ac.currentTime,.04)}catch(e){}}cur=null}
+function go(key){
+  if(!S.on||!AC){return}
+  try{ac=ac||new AC();if(ac.resume){ac.resume()}stop();var g=ac.createGain();g.gain.value=1;g.connect(ac.destination);cur=g;
+    if(key){S.key=key}var sc=S.sc[S.key];sc.fn(api(ac,g),ac.currentTime+.08,S.key)}catch(e){}}
+function render(key){var sc=S.sc[key||S.key],OC=W.OfflineAudioContext||W.webkitOfflineAudioContext,oc=new OC(2,44100*sc.dur,44100);sc.fn(api(oc,oc.destination),0,key||S.key);return oc.startRendering()}
+function wav(){render().then(function(b){var L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):L,n=L.length,buf=new ArrayBuffer(44+n*4),v=new DataView(buf),i;
+  function w(o,s){for(var k=0;k<s.length;k++){v.setUint8(o+k,s.charCodeAt(k))}}
+  w(0,'RIFF');v.setUint32(4,36+n*4,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,44100,true);v.setUint32(28,44100*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*4,true);
+  for(i=0;i<n;i++){v.setInt16(44+i*4,Math.max(-1,Math.min(1,L[i]))*32767,true);v.setInt16(46+i*4,Math.max(-1,Math.min(1,R[i]))*32767,true)}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));a.download='soundtrack-'+S.key+'.wav';a.click()})}
+return {S:S,go:go,stop:stop,wav:wav,render:render}
+})();
+
+/* Flossie brand reel: warm and gentle, C major, 100 BPM */
+Snd.S.sc.flossie={dur:28,fn:function(A,t0){
+ var B=.6,ch=[[48,52,55,60],[45,48,52,57],[41,45,48,53],[43,47,50,55]],rt=[36,33,29,31],i,bar,t,c,tt;
+ for(bar=0;bar<11;bar++){t=t0+bar*4*B;c=ch[bar%4];
+  A.pad(c,t,4*B,.045);
+  if(bar>=1){A.sub(rt[bar%4],t,2*B,.2);A.sub(rt[bar%4],t+2*B,2*B,.16)}
+  for(i=0;i<8;i++){tt=bar*4*B+i*B/2;if(tt>26.2){break}
+   if(bar<2&&i%2){continue}
+   A.pluck(c[[0,1,2,3,2,1,2,1][i]]+12,t0+tt,bar<2?.09:.11);
+   if(bar>=2&&i%2){A.hat(t0+tt,.04)}}}
+ [5.4,12,17,21.8].forEach(function(x){A.whoosh(t0+x,.6,.11,true)});
+ [.3,22.4].forEach(function(x){A.riser(t0+x,1.5,.04)});
+ [1.6,23.8].forEach(function(x){A.bell(84,t0+x,.09)});
+ [2,24.1].forEach(function(x){A.whoosh(t0+x,1.3,.05,true)});
+ [3.2,25.3].forEach(function(x){A.bell(88,t0+x,.07)});
+ [3.4,25.5].forEach(function(x){A.bell(91,t0+x,.06)});
+ for(i=0;i<5;i++){A.pop(t0+7+i,600+i*90,.1)}
+ [17.7,18,18.4].forEach(function(x,j){A.pluck(67+j*4,t0+x,.16,.8)});
+ A.pop(t0+19.3,700,.14);A.bell(96,t0+19.4,.06);
+ [72,76,79,84].forEach(function(m,j){A.bell(m,t0+25.9+j*.08,.06)})
+}};
+
+/* Services reel: bright pop groove, G major, 111 BPM */
+Snd.S.sc.reel={dur:15.6,fn:function(A,t0){
+ var B=.5405,ch=[[55,59,62,67],[52,55,59,64],[48,52,55,60],[50,54,57,62]],rt=[43,40,36,38],b,t,tt,c,r,brk;
+ for(b=0;b<28;b++){tt=b*B;t=t0+tt;c=ch[Math.floor(b/4)%4];r=rt[Math.floor(b/4)%4];brk=tt>=9.35&&tt<11.65;
+  if(b%4===0){A.pad(c,t,4*B,.045)}
+  if(!brk){if(tt<2.7){if(b%2===0){A.kick(t,.45)}}else{A.kick(t,.5);if(b%2===1){A.clap(t,.22)}A.sub(r,t,B*.45,.2);A.sub(r,t+B/2,B*.4,.16)}}
+  A.hat(t+B/2,.05);A.pluck(c[b%4]+12,t,.1);A.pluck(c[(b+2)%4]+12,t+B/2,.08)}
+ [2.7,5.2,9.4,11.7].forEach(function(x){A.whoosh(t0+x,.55,.13,true)});
+ A.riser(t0+9.4,2.25,.1);A.thud(t0+11.7,.4);A.clap(t0+11.7,.3);
+ [3.1,3.3,5.9,7,8.15,10.1,10.5,12.2,12.35].forEach(function(x,j){A.pop(t0+x,700+(j%3)*120,.1)});
+ A.pop(t0+9.85,500,.16);
+ [0,4,7,12].forEach(function(o,j){A.bell(72+o,t0+13+j*.1,.07)});A.bell(91,t0+13.4,.06)
+}};
+
+/* Make room for what matters: tension, a held breath, then release; 100 BPM grid */
+Snd.S.sc.room={dur:15.6,fn:function(A,t0){
+ var B=.6,i,t=0,iv=.3;
+ A.riser(t0,3.6,.12);A.sub(36,t0,3.6,.09);
+ while(t<3.5){A.hat(t0+t,.07);t+=iv;iv=Math.max(.06,iv*.93)}
+ A.pop(t0+3.6,220,.1);
+ A.pad([48,55,59,64],t0+4.2,3.6,.07);A.whoosh(t0+4.3,2.6,.04,true);
+ for(i=0;i<4;i++){A.kick(t0+7.2+i*B,.25)}
+ A.pad([45,52,57,64],t0+7.2,2.4,.06);A.riser(t0+7.2,2.4,.06);A.whoosh(t0+7.4,.9,.1,false);
+ A.thud(t0+9.6,.45);A.pad([48,53,57,60,65],t0+9.6,5,.07);A.bell(84,t0+9.7,.08);
+ [72,76,79,84].forEach(function(m,j){A.pluck(m,t0+10.2+j*.15,.16,.9)});A.bell(88,t0+10.9,.07);
+ A.pad([48,52,55,60,64],t0+10.4,4.4,.05);A.bell(96,t0+12,.05)
+}};
+
+/* TheraTrack explainer: calm and clear, soft pads and a quiet pulse, about 68 BPM */
+Snd.S.sc.tt={dur:31,fn:function(A,t0){
+ var B=.876,ch=[[48,55,59,64],[45,52,57,64],[53,57,60,64],[55,59,62,64]],rt=[36,33,29,31],bar,i,t,c,x;
+ for(bar=0;bar<9;bar++){t=t0+bar*4*B;c=ch[bar%4];A.pad(c,t,4*B,.04);A.sub(rt[bar%4],t,3*B,.16);
+  for(i=0;i<4;i++){A.tone(c[[0,2,1,3][i]]+12,t+i*B,B*.9,'triangle',.05,.01,.5)}}
+ [3.5,7,10.5,13.9,18.3,22.5,25.9].forEach(function(y){A.whoosh(t0+y,.5,.07,true)});
+ A.pop(t0+10.7,880,.07);
+ [9.2,11.3,12.3,15.9,19.9,20.8,21.7].forEach(function(y){A.pop(t0+y,1100,.05)});
+ for(x=16.1;x<18.1;x+=.07){A.hat(t0+x,.03)}
+ A.pop(t0+18.7,600,.1);A.bell(84,t0+24.9,.08);A.bell(88,t0+25.1,.07);
+ [72,76,79,84].forEach(function(m,j){A.bell(m,t0+26.3+j*.1,.06)})
+}};
+
+/* Logo reveal: a few soft notes and a chime */
+Snd.S.sc.logo={dur:6.5,fn:function(A,t0){
+ A.pad([48,55,60,64],t0+.2,5,.04);
+ [[.25,72],[.5,76],[.65,79]].forEach(function(p){A.pluck(p[1],t0+p[0],.13,.9)});
+ A.bell(84,t0+1.6,.08);A.whoosh(t0+1.7,.8,.06,true);A.whoosh(t0+2.4,.9,.05,true);A.bell(91,t0+3.3,.05)
+}};
+
+/* Title pack: sound effects for each piece, plus a quiet bed for the full sequence */
+(function(){
+ function fo(A,t0){A.riser(t0,1,.08);A.thud(t0+1,.35);for(var i=0;i<10;i++){A.pop(t0+1+i*.04,900+i*40,.05)}A.whoosh(t0+2.2,1.2,.1,true);A.bell(84,t0+2.7,.07)}
+ function fl(A,t0){A.whoosh(t0,.6,.1,true);A.pop(t0+.5,700,.08);A.pop(t0+.7,900,.06);A.whoosh(t0+4.2,.6,.08,false)}
+ function ft(A,t0){A.pop(t0,600,.1);A.whoosh(t0+.2,.6,.09,true);A.whoosh(t0+3.9,.5,.07,false)}
+ function fw(A,t0){A.whoosh(t0,.6,.14,true);for(var i=0;i<4;i++){A.pop(t0+i*.08,500+i*100,.08)}A.bell(79,t0+.45,.08);A.whoosh(t0+.85,.6,.12,false)}
+ function fi(A,t0){A.whoosh(t0,.6,.12,false);A.thud(t0+.62,.3);A.whoosh(t0+1,.7,.1,true)}
+ var P=Snd.S.sc;
+ P.opener={dur:6.7,fn:fo};P.l3={dur:5,fn:fl};P.topic={dur:4.6,fn:ft};P.wipe={dur:1.7,fn:fw};P.iris={dur:1.9,fn:fi};
+ P.all={dur:20,fn:function(A,t0){A.pad([48,51,55,58],t0,19,.03);fo(A,t0);fw(A,t0+5.9);fl(A,t0+7.6);ft(A,t0+13);fi(A,t0+18)}};
+})();
+
+Snd.S.key='logo';
+var sn=document.getElementById('snd'),wv=document.getElementById('wav');
+if(sn){sn.addEventListener('change',function(){Snd.S.on=sn.checked;if(sn.checked){var r=document.getElementById('replay');if(r){r.click()}}else{Snd.stop()}})}
+if(wv){wv.addEventListener('click',function(){Snd.wav()})}
+</script>
+<script>(function(){if(!/[?&]embed=1/.test(location.search)){return}document.documentElement.className+=' embed';var s=document.createElement('style');s.textContent='.bar,.bars,.cp{display:none!important}body{cursor:pointer}';document.head.appendChild(s);if(window.Snd){Snd.S.on=true}document.addEventListener('click',function(){var r=document.getElementById('replay')||document.querySelector('.bt button.pri');if(r&&!r.disabled){r.click()}})})();</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var R=$('#pR'),T=$('#pT'),M=$('#pM'),mono=$('#mono'),word=$('#word'),sweep=$('#sweep'),logo=$('#logo'),loop=$('#loop');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var t;
+gsap.set(mono,{svgOrigin:'1000 897'});
+gsap.set(sweep,{svgOrigin:'416 1370'});
+
+var intro=gsap.timeline({paused:true});
+intro.fromTo(R,{x:-170,autoAlpha:0},{x:0,autoAlpha:1,duration:1,ease:'expo.out'},0.15)
+ .fromTo(T,{x:210,autoAlpha:0},{x:0,autoAlpha:1,duration:.9,ease:'expo.out'},0.4)
+ .fromTo(M,{x:210,autoAlpha:0},{x:0,autoAlpha:1,duration:.9,ease:'expo.out'},0.55)
+ .to(mono,{scale:1.035,duration:.25,ease:'power2.out'},1.45)
+ .to(mono,{scale:1,duration:.45,ease:'power2.inOut'},1.7)
+ .fromTo(word,{y:130},{y:0,duration:1,ease:'expo.out'},1.7)
+ .fromTo(sweep,{scaleX:0,autoAlpha:1},{scaleX:1,duration:.8,ease:'power3.inOut'},2.4)
+ .to(sweep,{autoAlpha:0,duration:.4,ease:'power1.out'},3.25);
+
+var outro=gsap.timeline({paused:true});
+outro.to(logo,{autoAlpha:0,y:-24,duration:.6,ease:'power2.in'});
+
+function run(){
+  clearTimeout(t);
+  outro.progress(0).pause();
+  intro.restart();Snd.go();
+}
+intro.eventCallback('onComplete',function(){
+  clearTimeout(t);
+  if(loop.checked){t=setTimeout(function(){outro.restart()},1400)}
+});
+outro.eventCallback('onComplete',function(){if(loop.checked){run()}});
+
+$('#replay').addEventListener('click',run);
+loop.addEventListener('change',function(){if(loop.checked){run()}else{clearTimeout(t)}});
+$('#theme').addEventListener('click',function(){
+  var d=document.documentElement,dark=d.getAttribute('data-theme')==='dark'||(!d.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+  d.setAttribute('data-theme',dark?'light':'dark');
+});
+$('#hide').addEventListener('click',function(){document.body.classList.add('clean')});
+document.addEventListener('pointerdown',function(e){if(document.body.classList.contains('clean')){document.body.classList.remove('clean');e.preventDefault()}},true);
+document.addEventListener('keydown',function(e){
+  if(e.key==='r'||e.key==='R'){run()}
+  if(e.key==='h'||e.key==='H'){document.body.classList.toggle('clean')}
+});
+
+if(reduce){
+  intro.progress(1);
+  $('#replay').disabled=true;loop.disabled=true;
+}else{
+  var ready=(document.fonts&&document.fonts.ready)?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1200)})]):Promise.resolve();
+  ready.then(run);
+}
+})();
+</script>
+</body>
+</html>
