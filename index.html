@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Richard Akpaessien · Motion &amp; Visual Design</title>
+<link rel="canonical" href="https://motion-site-updated.vercel.app/">
+<meta property="og:title" content="Richard Akpaessien · Motion &amp; Visual Design">
+<meta property="og:description" content="Building intelligent digital products and creating visual experiences that bring ideas to life.">
+<meta property="og:url" content="https://motion-site-updated.vercel.app/">
+<meta property="og:image" content="https://portfolio-updated-gules-one.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Richard Akpaessien builds websites, web apps and AI automations, and makes short motion pieces such as logo reveals and social reels.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:wght@500&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#FAF5EC;--ink:#1C2B47;--mute:#55627C;--line:rgba(28,43,71,.18);--acc:#1F55E0;--card:#F3EDE0;--ease:cubic-bezier(.2,.7,.2,1);--serif:Newsreader,Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1426;--ink:#F3EEE2;--mute:#A9B3C7;--line:rgba(243,238,226,.2);--acc:#7EA6FF;--card:#121C33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1426;--ink:#F3EEE2;--mute:#A9B3C7;--line:rgba(243,238,226,.2);--acc:#7EA6FF;--card:#121C33;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:16px;min-height:48px;color:var(--ink);text-decoration:none;font-weight:600}
+.brand svg{width:40px;height:auto;fill:var(--ink)}
+nav{display:flex;gap:8px}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;font-size:14px;color:var(--mute);text-decoration:none}
+nav a:hover{color:var(--ink)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.lab{margin:0;font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hero{padding:96px 0 80px}
+h1{margin:24px 0;max-width:20ch;font:500 clamp(40px,7vw,64px)/1.05 var(--serif);letter-spacing:-.02em}
+.lead{max-width:56ch;margin:0;font-size:20px;line-height:1.5}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none;transition:transform .25s var(--ease)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.sec{display:grid;grid-template-columns:200px 1fr;gap:24px 48px;padding:64px 0;border-top:1px solid var(--line)}
+h3{margin:0 0 8px;font:500 32px/1.15 var(--serif)}
+.meta{margin:0 0 16px;font-size:14px;color:var(--mute)}
+p{margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:start;margin-top:40px}
+.frame{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.frame iframe{display:block;width:100%;border:0}
+.f169 iframe{aspect-ratio:16/9}
+.f916{max-width:360px}.f916 iframe{aspect-ratio:9/16}
+.case{padding:32px 0;border-top:1px solid var(--line)}
+.case:first-of-type{padding-top:0;border-top:0}
+dl{display:grid;grid-template-columns:120px 1fr;gap:16px 24px;margin:24px 0}
+dt{font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+dd{margin:0}
+.l{color:var(--acc);font-weight:600;text-underline-offset:4px}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:0}
+.row p{margin:0}
+.row strong{font:500 20px/1.3 var(--serif)}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:760px){.sec{grid-template-columns:1fr;gap:16px;padding:48px 0}.grid{grid-template-columns:1fr;gap:40px}dl{grid-template-columns:1fr;gap:8px}.row{grid-template-columns:1fr;gap:8px}.hero{padding:64px 0 48px}.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:48px 28px;margin-top:40px;align-items:start}
+.pl{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:100%;aspect-ratio:16/9;margin-bottom:20px;padding:22px;border:1px solid var(--line);border-radius:16px;cursor:pointer;text-align:left;font-family:var(--sans);color:#fff;overflow:hidden;transition:transform .25s var(--ease)}
+.pl:hover{transform:translateY(-3px)}
+.pl .pt{font:500 clamp(24px,3vw,34px)/1.1 var(--serif);letter-spacing:-.02em;max-width:14ch}
+.pl .pi{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);transition:transform .25s var(--ease)}
+.pl .pi svg{width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;margin-left:3px}
+.pl:hover .pi{transform:scale(1.08)}
+.pl .ps{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.pl:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.p1{background:linear-gradient(135deg,#FAF5EC,#E7DCC8);color:#1C2B47}.p1 .pi{background:rgba(28,43,71,.1);border-color:rgba(28,43,71,.35)}
+.p2{background:#1C2B47}.p3{background:linear-gradient(135deg,#721516,#4D0909)}.p4{background:#0E0D0C}
+.p5{background:linear-gradient(135deg,#0369A1,#0C4A6E)}.p6{background:linear-gradient(135deg,#334155,#0F172A)}.p7{background:linear-gradient(135deg,#0B0F1A,#16324A)}
+.mo{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(5,8,16,.94)}
+.mo.on{display:flex}
+.mf{position:relative;width:min(94vw,calc(86vh*var(--arn,1.7778)));aspect-ratio:var(--arn,1.7778);border-radius:14px;overflow:hidden;background:#000}
+.mf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mx{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;z-index:3;min-width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.6);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.mx:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (pointer:coarse){.sec{grid-template-columns:1fr;gap:16px;padding:48px 0}dl{grid-template-columns:1fr;gap:8px}.row{grid-template-columns:1fr;gap:8px}}
+@media (prefers-reduced-motion:reduce){.pl,.pl .pi{transition:none}}
+.feat{grid-column:1/-1}.feat .pl{aspect-ratio:21/9}.use{font-size:14px}
+@media (max-width:760px){.feat .pl{aspect-ratio:16/9}}
+@media (max-width:600px){header,.top{flex-wrap:wrap}nav{display:flex;flex-wrap:wrap;column-gap:20px}nav a{min-height:44px;display:inline-flex;align-items:center;margin:0}}
+.wrap{padding-left:24px!important;padding-right:24px!important}
+.feat .pl.p7{background:#0B0F1A url(cold-start.webp) center/cover}.feat .pl .pt,.feat .pl .ps{display:none}.feat .pl{justify-content:flex-end}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#top" aria-label="Richard Akpaessien, back to top"><svg viewBox="743 718 582 358" aria-hidden="true"><polygon points="814,739 763,802 763,1055 820,1055 820,802 955,799 962,804 979,828 979,832 951,865 890,865 846,922 940,1056 1005,1056 919,927 966,925 1041,828 975,738"/><polygon points="1065,1055 1140,738 1205,738 1130,1055"/><polygon points="1205,738 1305,1055 1243,1055 1219,975 1135,975 1150,914 1200,914 1172,822"/></svg><span>Richard Akpaessien</span></a>
+<nav aria-label="Sections"><a href="https://portfolio-updated-gules-one.vercel.app/">Development Portfolio</a><a href="#motion">Motion</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</div>
+</header>
+
+<main id="top">
+<section class="wrap hero">
+<p class="lab rv">Digital Product Builder &amp; Creative Technologist</p>
+<h1 class="rv" style="--d:.1s">I build websites and AI tools, and I animate them.</h1>
+<p class="lead rv" style="--d:.2s">Physiotherapy student in Uyo, Nigeria. Building intelligent digital products and creating visual experiences that bring ideas to life. I direct AI agents to build working products, and I make short motion pieces such as logo reveals and social reels.</p>
+<div class="btns rv" style="--d:.3s"><a class="btn p" href="#motion">See the motion work</a><a class="btn" href="https://portfolio-updated-gules-one.vercel.app/#contact">Start a Project</a><a class="btn" href="https://portfolio-updated-gules-one.vercel.app/">View Development Portfolio</a></div>
+</section>
+
+<section class="wrap sec" id="motion">
+<h2 class="lab rv">Motion work</h2>
+<div>
+<p class="lead rv">Tap a card to play it full screen, with sound.</p>
+<div class="mg">
+<article class="mc rv feat"><button class="pl p7" type="button" data-f="pack" data-t="Cold Start title pack" aria-label="Play Cold Start title pack" aria-haspopup="dialog"><span class="pt">Cold Start title pack</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="ps">Tap to play</span></button><h3>Cold Start title pack</h3><p class="meta">Interactive · title pack</p><p>Episode opener, lower thirds, two transitions and a corner bug for a fictional tech show, ready to key on green screen.</p><p class="use"><strong>Objective:</strong> Give a show a reusable on-screen identity that can be edited without rebuilding it.<br><strong>Built with:</strong> GSAP, HTML and CSS</p><p>This is an interactive demonstration: change the show name, episode, topic and guest, then play each element.</p><p><a class="btn p" href="pieces/title-pack.html">Open the interactive title pack</a></p></article>
+<article class="mc rv"><button class="pl p1" type="button" data-f="logo" data-t="Logo reveal" aria-label="Play Logo reveal" aria-haspopup="dialog"><span class="pt">Logo reveal</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="ps">Tap to play</span></button><h3>Logo reveal</h3><p class="meta">6 seconds · logo animation</p><p>My RA monogram assembles from three shapes and settles into the final logo.</p><p class="use"><strong>Objective:</strong> Give a personal mark a short, recognisable intro.<br><strong>Built with:</strong> GSAP, SVG</p></article>
+<article class="mc rv"><button class="pl p2" type="button" data-f="reel" data-t="Services reel" aria-label="Play Services reel" aria-haspopup="dialog"><span class="pt">Services reel</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="ps">Tap to play</span></button><h3>Services reel</h3><p class="meta">15 seconds · 9:16 social reel</p><p>Kinetic type, hard scene changes and a clear call to action, made for Reels, TikTok and Shorts.</p><p class="use"><strong>Objective:</strong> Explain my services quickly on vertical social feeds.<br><strong>Built with:</strong> GSAP, HTML and CSS</p></article>
+<article class="mc rv"><button class="pl p4" type="button" data-f="room" data-t="Make room for what matters" aria-label="Play Make room for what matters" aria-haspopup="dialog"><span class="pt">Make room for what matters</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="ps">Tap to play</span></button><h3>Make room for what matters</h3><p class="meta">15 seconds · 1:1 kinetic typography</p><p>Small words rush and overlap, everything pauses, then one phrase makes room.</p><p class="use"><strong>Objective:</strong> Use pace and a pause to make one phrase land.<br><strong>Built with:</strong> GSAP, HTML and CSS</p></article>
+<article class="mc rv"><button class="pl p5" type="button" data-f="tt" data-t="TheraTrack explainer" aria-label="Play TheraTrack explainer" aria-haspopup="dialog"><span class="pt">TheraTrack explainer</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="ps">Tap to play</span></button><h3>TheraTrack explainer</h3><p class="meta">30 seconds · app explainer</p><p>How a recorded conversation becomes a SOAP draft, shown on the real app with sample data.</p><p class="use"><strong>Objective:</strong> Show how TheraTrack turns a recorded conversation into a draft note.<br><strong>Built with:</strong> GSAP, real app screens with sample data</p></article>
+<article class="mc rv"><button class="pl p6" type="button" data-f="micro" data-t="Micro-interactions" aria-label="Play Micro-interactions" aria-haspopup="dialog"><span class="pt">Micro-interactions</span><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="ps">Tap to play</span></button><h3>Micro-interactions</h3><p class="meta">Looping · UI sheet</p><p>Lucide icons and Uiverse buttons brought to life, with a clickable Save button inside a note editor.</p><p class="use"><strong>Objective:</strong> Make interface actions feel responsive and clear.<br><strong>Built with:</strong> GSAP, Lucide icons, Uiverse buttons</p></article>
+
+</div>
+</div>
+</section>
+
+<section class="wrap sec" id="work">
+<h2 class="lab rv">Selected work</h2>
+<div>
+<article class="case rv">
+<h3>TheraTrack</h3>
+<p class="meta">Clinical notes app · Cloudflare Workers and D1</p>
+<dl>
+<dt>Problem</dt><dd>Students on clinical posting need a quick way to write structured clerking notes on the ward.</dd>
+<dt>What I did</dt><dd>Built a notes app where you pick a patient, confirm they agreed to be recorded, record, correct the transcript, and get an editable SOAP draft. The audio is not saved. Only the transcript is kept.</dd>
+<dt>Outcome</dt><dd>Live and tested end to end, for healthcare students in general.</dd>
+</dl>
+<a class="l" href="https://theratrack.clerkstack.workers.dev">Open TheraTrack</a>
+</article>
+<article class="case rv">
+<h3>PhysioCore</h3>
+<p class="meta">Study app · mobile first</p>
+<dl>
+<dt>Problem</dt><dd>Physiotherapy students need course revision material they can use on a phone.</dd>
+<dt>What I did</dt><dd>Built a mobile-first study app for physiotherapy courses.</dd>
+<dt>Outcome</dt><dd>Live, with nine course modules (PST 320 to 328). Content is still being expanded.</dd>
+</dl>
+<a class="l" href="https://physio-core-two.vercel.app/">Open PhysioCore</a>
+</article>
+</div>
+</section>
+
+<section class="wrap sec" id="skills">
+<h2 class="lab rv">What I do</h2>
+<div class="rv">
+<div class="row"><strong>Websites and web apps</strong><p>Fast, mobile-first sites and tools, built so they are easy to maintain.</p></div>
+<div class="row"><strong>AI automations</strong><p>Workflows and assistants that take repetitive work off your hands.</p></div>
+<div class="row"><strong>Motion graphics</strong><p>Brand reels, kinetic type, explainers, UI micro-interactions and title packs, built in code.</p></div>
+</div>
+</section>
+
+<section class="wrap sec" id="contact">
+<h2 class="lab rv">Contact</h2>
+<div class="rv">
+<p class="lead">Need motion graphics for your product or brand? Let’s work together.</p>
+<div class="btns"><a class="btn p" href="https://portfolio-updated-gules-one.vercel.app/#contact">Start a Project</a><a class="btn" href="https://portfolio-updated-gules-one.vercel.app/">Explore Digital Products</a></div>
+</div>
+</section>
+</main>
+
+<footer class="wrap"><a class="l" href="https://portfolio-updated-gules-one.vercel.app/">Back to my full portfolio</a><br>Richard Akpaessien · Uyo, Nigeria<br>Motion pieces are built with GSAP. Icons from Lucide (ISC). Buttons from Uiverse.io (MIT).</footer>
+
+<script>
+(function(){
+var els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){for(var i=0;i<els.length;i++){els[i].classList.add('in')}return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+for(var j=0;j<els.length;j++){io.observe(els[j])}
+})();
+</script>
+<div class="mo" id="mo" role="dialog" aria-modal="true" aria-label="Motion piece player"><button class="mx" id="mx" type="button" aria-label="Close player">&times;</button><div class="mf" id="mf"></div></div>
+<script>
+(function(){
+var FILES={logo:'logo-reveal.html',reel:'services-reel.html',room:'make-room.html',tt:'theratrack-explainer.html',micro:'micro-interactions.html',pack:'title-pack.html'};
+var AR={logo:16/9,reel:9/16,room:1,tt:16/9,micro:16/9,pack:16/9};
+var mo=document.getElementById('mo'),mf=document.getElementById('mf'),mx=document.getElementById('mx'),last;
+function openP(b){last=b;var k=b.getAttribute('data-f'),f=document.createElement('iframe');
+  mf.style.setProperty('--arn',AR[k]);f.title=b.getAttribute('data-t');f.setAttribute('allow','autoplay');f.setAttribute('sandbox','allow-scripts allow-same-origin');
+  f.src='pieces/'+FILES[k]+'?embed=1';mf.appendChild(f);mo.classList.add('on');document.documentElement.style.overflow='hidden';mx.focus()}
+function closeP(){var f=mf.querySelector('iframe');if(f){f.remove()}mo.classList.remove('on');document.documentElement.style.overflow='';if(last){last.focus()}}
+document.querySelectorAll('.pl').forEach(function(b){b.addEventListener('click',function(){openP(b)})});
+mx.addEventListener('click',closeP);
+mo.addEventListener('click',function(e){if(e.target===mo){closeP()}});
+document.addEventListener('keydown',function(e){if(!mo.classList.contains('on')){return}if(e.key==='Escape'){closeP()}if(e.key==='Tab'){e.preventDefault();mx.focus()}});
+})();
+</script>
+</body>
+</html>
